@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CT Interview Prep — Policy Governance & Project Manager</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root {
+    --gold: #C9A96E;
+    --gold-light: #E8D5A8;
+    --gold-dim: #7A5C2E;
+    --black: #0A0A0A;
+    --near-black: #111111;
+    --dark: #1A1612;
+    --dark-card: #1E1A16;
+    --dark-border: #2A2420;
+    --text: #E8E0D4;
+    --text-muted: #8A7E72;
+    --text-dim: #5A504A;
+    --rose: #C4786A;
+    --sage: #7A9E8A;
+    --cream: #F5EDD8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(180deg, #0D0A07 0%, var(--black) 100%);
+    border-bottom: 1px solid var(--gold-dim);
+    padding: 28px 20px 20px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .header-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--cream);
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+  }
+  .header-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  /* NAV TABS */
+  .nav {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--dark-border);
+    background: var(--near-black);
+    padding: 0 4px;
+    gap: 2px;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex-shrink: 0;
+    padding: 12px 14px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+  .nav-tab.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+  .nav-tab:hover:not(.active) { color: var(--text); }
+
+  /* SECTIONS */
+  .section { display: none; padding: 20px 16px 40px; max-width: 680px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  /* SECTION HEADER */
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 4px;
+    letter-spacing: 0.02em;
+  }
+  .section-subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--dark-border);
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--dark-card);
+    border: 1px solid var(--dark-border);
+    border-radius: 6px;
+    padding: 18px 16px;
+    margin-bottom: 14px;
+  }
+  .card-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .card-body {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .card-body p { margin-bottom: 8px; }
+  .card-body p:last-child { margin-bottom: 0; }
+
+  /* ACCORDION */
+  .accordion-item {
+    border: 1px solid var(--dark-border);
+    border-radius: 6px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .accordion-trigger {
+    width: 100%;
+    background: var(--dark-card);
+    border: none;
+    padding: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .accordion-trigger:hover { background: #221E1A; }
+  .accordion-icon {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid var(--gold-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: var(--gold);
+    margin-top: 1px;
+    transition: transform 0.2s;
+  }
+  .accordion-trigger.open .accordion-icon { transform: rotate(45deg); }
+  .accordion-question {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--cream);
+    line-height: 1.35;
+    flex: 1;
+  }
+  .accordion-content {
+    display: none;
+    padding: 0 16px 16px 50px;
+    background: var(--dark-card);
+    border-top: 1px solid var(--dark-border);
+  }
+  .accordion-content.open { display: block; }
+  .answer-block {
+    padding-top: 14px;
+  }
+  .answer-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .answer-text {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.75;
+  }
+  .answer-text p { margin-bottom: 10px; }
+  .answer-text p:last-child { margin-bottom: 0; }
+  .answer-text strong { color: var(--gold-light); font-weight: 600; }
+
+  /* STAR blocks */
+  .star-grid {
+    display: grid;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .star-block {
+    background: #141210;
+    border-left: 2px solid var(--gold-dim);
+    padding: 10px 12px;
+    border-radius: 0 4px 4px 0;
+  }
+  .star-letter {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .star-text {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* TAGS */
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .tag {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .tag-gold { background: rgba(201,169,110,0.12); color: var(--gold); border: 1px solid var(--gold-dim); }
+  .tag-rose { background: rgba(196,120,106,0.12); color: var(--rose); border: 1px solid rgba(196,120,106,0.3); }
+  .tag-sage { background: rgba(122,158,138,0.12); color: var(--sage); border: 1px solid rgba(122,158,138,0.3); }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    background: rgba(201,169,110,0.07);
+    border: 1px solid rgba(201,169,110,0.2);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .highlight-box .label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .highlight-box p {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.65;
+  }
+
+  /* WARNING BOX */
+  .warning-box {
+    background: rgba(196,120,106,0.07);
+    border: 1px solid rgba(196,120,106,0.25);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .warning-box .label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 6px;
+  }
+  .warning-box p { font-size: 14px; color: var(--text); line-height: 1.65; }
+
+  /* LIST */
+  ul.styled-list {
+    padding-left: 0;
+    list-style: none;
+    margin-top: 8px;
+  }
+  ul.styled-list li {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.65;
+    padding: 6px 0 6px 18px;
+    position: relative;
+    border-bottom: 1px solid var(--dark-border);
+  }
+  ul.styled-list li:last-child { border-bottom: none; }
+  ul.styled-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold-dim);
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--dark-border);
+    margin: 20px 0;
+  }
+
+  /* SCORE / CHECKLIST */
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--dark-border);
+  }
+  .checklist-item:last-child { border-bottom: none; }
+  .check-box {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--gold-dim);
+    border-radius: 3px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: var(--gold);
+    margin-top: 1px;
+    transition: all 0.15s;
+  }
+  .check-box.checked {
+    background: var(--gold-dim);
+    border-color: var(--gold);
+  }
+  .checklist-label {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .checklist-label small {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* PHASE indicator */
+  .phase-bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+  .phase-pill {
+    flex: 1;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--dark-border);
+  }
+  .phase-pill.active { background: var(--gold); }
+
+  /* Q number badge */
+  .q-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 20px;
+    background: rgba(201,169,110,0.1);
+    color: var(--gold-dim);
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-eyebrow">Internal Application · First Round</div>
+  <div class="header-title">Policy Governance &amp; <em>Project Manager</em></div>
+</div>
+
+<nav class="nav">
+  <button class="nav-tab active" onclick="showSection('overview')">Overview</button>
+  <button class="nav-tab" onclick="showSection('topics')">Topic Areas</button>
+  <button class="nav-tab" onclick="showSection('questions')">Questions</button>
+  <button class="nav-tab" onclick="showSection('your-edge')">Your Edge</button>
+  <button class="nav-tab" onclick="showSection('ask-them')">Ask Them</button>
+  <button class="nav-tab" onclick="showSection('checklist')">Checklist</button>
+</nav>
+
+<!-- ═══════════════════ OVERVIEW ═══════════════════ -->
+<section class="section active" id="overview">
+  <div class="section-title">The Role at a Glance</div>
+  <div class="section-subtitle">What this interview is really about</div>
+
+  <div class="highlight-box">
+    <div class="label">Core thesis</div>
+    <p>This role sits at the intersection of <strong>HR legal compliance, process rigour, and programme delivery</strong>. They need someone who can translate policy requirements into clear, governed frameworks — and project-manage the rollout. As a People Advisor who already lives inside their policy stack every day, you are an <em>unusually</em> strong internal candidate.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-label">What the hiring manager is looking for</div>
+    <ul class="styled-list">
+      <li>Someone who understands <strong>why policies exist</strong> — not just what they say</li>
+      <li>Structured thinker who can <strong>turn ambiguity into process</strong></li>
+      <li>Project management discipline: milestones, stakeholders, deadlines, risk</li>
+      <li>Multi-jurisdiction sensitivity (especially employment law variation across markets)</li>
+      <li>Ability to communicate policy to non-HR audiences clearly</li>
+      <li>Cultural fit with CT's luxury, fast-paced, high-expectation environment</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Why internal beats external here</div>
+    <ul class="styled-list">
+      <li>You know the CT policy estate <em>as a user and implementer</em></li>
+      <li>You've navigated multi-country complexity that external candidates rarely have</li>
+      <li>You already hold stakeholder trust within the People function</li>
+      <li>No onboarding curve on culture, brand, or org structure</li>
+      <li>You understand the <em>gap between policy text and real-world application</em></li>
+    </ul>
+  </div>
+
+  <div class="warning-box">
+    <div class="label">Watch out for</div>
+    <p>They may probe whether you can operate at a <strong>more systems/structural level</strong> than your current advisory role. Come with concrete examples of you owning a process, a framework, or a project — not just delivering on one someone else designed.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Likely interview format</div>
+    <ul class="styled-list">
+      <li>45–60 min with hiring manager (likely a Senior HR leader or Director)</li>
+      <li>Blend of competency-based and situational questions</li>
+      <li>Possibly a scenario/case element at Round 2 — not Round 1</li>
+      <li>Cultural fit and motivation will be assessed from the first question</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════ TOPICS ═══════════════════ -->
+<section class="section" id="topics">
+  <div class="section-title">Topic Areas</div>
+  <div class="section-subtitle">Six themes they will test across the interview</div>
+
+  <div class="accordion-item">
+    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+      <div class="accordion-icon">+</div>
+      <div class="accordion-question">1 · Policy Governance &amp; Framework Design</div>
+    </button>
+    <div class="accordion-content">
+      <div class="answer-block">
+        <div class="answer-label">What they want to know</div>
+        <div class="answer-text">
+          <p>Can you build and maintain a policy framework — not just apply existing policies? Do you understand governance concepts like version control, review cycles, ownership, escalation paths, and audit trails?</p>
+        </div>
+        <div class="answer-label" style="margin-top:14px;">Key concepts to weave in</div>
+        <div class="tag-row">
+          <span class="tag tag-gold">Policy lifecycle</span>
+          <span class="tag tag-gold">Review cadence</span>
+          <span class="tag tag-gold">Version control</span>
+          <span class="tag tag-gold">Ownership matrix</span>
+          <span class="tag tag-gold">Approval governance</span>
+          <span class="tag tag-gold">RACI</span>
+          <span class="tag tag-gold">Audit trail</span>
+        </div>
+        <div class="answer-label" style="margin-top:14px;">Your angle</div>
+        <div class="answer-text">
+          <p>You've operated across <strong>6+ EMEA jurisdictions</strong> where the same policy must be localised differently — Germany's co-determination requirements, France's Works Council consultation, Nordic CBA alignment. You understand that governance isn't just a Word document; it's the system that keeps the policy <em>live, compliant, and owned</em>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+      <div class="accordion-icon">+</div>
+      <div class="accordion-question">2 · Project Management &amp; Delivery</div>
+    </button>
+    <div class="accordion-content">
+      <div class="answer-block">
+        <div class="answer-label">What they want to know</div>
+        <div class="answer-text">
+          <p>Can you plan, track, and land projects involving multiple stakeholders and competing priorities? Do you have a method, or do you just react?</p>
+        </div>
+        <div class="answer-label" style="margin-top:14px;">Key concepts to weave in</div>
+        <div class="tag-row">
+          <span class="tag tag-gold">Project scoping</span>
+          <span class="tag tag-gold">Stakeholder mapping</span>
+          <span class="tag tag-gold">Milestones & RAG</span>
+          <span class="tag tag-gold">Risk register</span>
+          <span class="tag tag-gold">Change management</span>
+          <span class="tag tag-gold">Post-implementation review</span>
+        </div>
+        <div class="answer-label" style="margin-top:14px;">Your angle</div>
+        <div class="answer-text">
+          <p>Your FTC training rollout for Germany, EOR implementation and management across Nordics, and any multi-country policy launches are all project management examples. Frame them with: <strong>scope → stakeholders → timeline → blockers → result</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+      <div class="accordion-icon">+</div>
+      <div class="accordion-question">3 · Multi-Jurisdiction Employment Law</div>
+    </button>
+    <div class="accordion-content">
+      <div class="answer-block">
+        <div class="answer-label">What they want to know</div>
+        <div class="answer-text">
+          <p>Do you genuinely understand that policies can't be copy-pasted across markets? Can you navigate legal complexity without defaulting to "ask legal every time"?</p>
+        </div>
+        <div class="answer-label" style="margin-top:14px;">Key concepts to weave in</div>
+        <div class="tag-row">
+          <span class="tag tag-gold">TzBfG (Germany)</span>
+          <span class="tag tag-gold">Works Council consultation</span>
+          <span class="tag tag-gold">French social charter</span>
+          <span class="tag tag-gold">Arbetsrätt (Sweden)</span>
+          <span class="tag tag-gold">EOR constraints</span>
+          <span class="tag tag-gold">Minimum requirements vs policy</span>
+        </div>
+        <div class="answer-label" style="margin-top:14px;">Your angle</div>
+        <div class="answer-text">
+          <p>You manage a portfolio where the <em>same policy intent</em> has seven different implementations. You know that in Germany, a disciplinary policy must align with Betriebsverfassungsgesetz; in France, the règlement intérieur has to follow a formal notification process. That's not textbook knowledge — it's operational expertise.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+      <div class="accordion-icon">+</div>
+      <div class="accordion-question">4 · Stakeholder Management &amp; Influencing</div>
+    </button>
+    <div class="accordion-content">
+      <div class="answer-block">
+        <div class="answer-label">What they want to know</div>
+        <div class="answer-text">
+          <p>Can you get policy buy-in from senior stakeholders who aren't HR? Can you manage legal, finance, and business leaders who all want different things from the same document?</p>
+        </div>
+        <div class="answer-label" style="margin-top:14px;">Your angle</div>
+        <div class="answer-text">
+          <p>As a People Advisor, you've had to land difficult messages — restructuring decisions, ER outcomes, policy change — with line managers and country leaders. Position this as <strong>commercial influencing with a compliance backbone</strong>. You don't just issue policy; you build understanding of <em>why it matters</em>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+      <div class="accordion-icon">+</div>
+      <div class="accordion-question">5 · Data, Reporting &amp; Continuous Improvement</div>
+    </button>
+    <div class="accordion-content">
+      <div class="answer-block">
+        <div class="answer-label">What they want to know</div>
+        <div class="answer-text">
+          <p>Can you use data to identify policy gaps, track compliance, and make the case for change? Governance roles increasingly require metrics thinking.</p>
+        </div>
+        <div class="answer-label" style="margin-top:14px;">Your angle</div>
+        <div class="answer-text">
+          <p>Think about: <strong>how do you know when a policy isn't working?</strong> ER case patterns, manager escalation rates, audit findings, Works Council feedback. If you've ever used data to flag a gap or propose an improvement — that's exactly what they want to hear. Even anecdotally: "I noticed an uptick in X and proposed we update the Y policy."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+      <div class="accordion-icon">+</div>
+      <div class="accordion-question">6 · Motivation &amp; Brand Fit</div>
+    </button>
+    <div class="accordion-content">
+      <div class="answer-block">
+        <div class="answer-label">What they want to know</div>
+        <div class="answer-text">
+          <p>Why do you want to move from advisory into governance/project delivery? Is this a career step up, or are you running away from something? Internal candidates get harder scrutiny on motivation.</p>
+        </div>
+        <div class="answer-label" style="margin-top:14px;">Your angle</div>
+        <div class="answer-text">
+          <p>Frame it as <strong>building on your foundation, not escaping it</strong>. You've spent years <em>implementing</em> policies and seeing where the cracks are — now you want to fix the foundations. You're moving toward governance because it's where you believe you can have the most scalable impact. Charlotte Tilbury is the right place because you already know and believe in the mission.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ QUESTIONS ═══════════════════ -->
+<section class="section" id="questions">
+  <div class="section-title">Likely Questions</div>
+  <div class="section-subtitle">With best-approach answers — tap to expand</div>
+
+  <!-- OPENING -->
+  <div class="card-label" style="color:var(--text-muted);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">Opening</div>
+
+  <div class="accordion-item">
+    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+      <div class="accordion-icon">+</div>
+      <div class="accordion-question">Tell me about yourself and why you're applying for this role.</div>
+    </button>
+    <div class="accordion-content">
+      <div class="answer-block">
+        <div class="answer-label">Best approach</div>
+        <div class="answer-text">
+          <p>Don't just recap your CV. Use a 3-part structure: <strong>(1) what you've built expertise in, (2) what you've seen that made you want to go deeper into governance, (3) why now and why this role.</strong></p>
+        </div>
+        <div class="star-grid">
+          <div class="star-block">
+            <div class="star-letter">What I've built</div>
+            <div class="star-text">"I've spent [X] years as a People Advisor here at CT, covering EMEA across seven markets — France, DACH, Netherlands, Nordics, Turkey, and EOR arrangements. Day to day, that means implementing policy, advising managers, and navigating employment law complexity across jurisdictions with very different requirements."</div>
+          </div>
+          <div class="star-block">
+            <div class="star-letter">What I've noticed</div>
+            <div class="star-text">"What I've come to realise is that a lot of the friction and risk in HR operations comes upstream — from how policies are designed, governed, and communicated. I've seen what happens when a policy doesn't have a clear owner, a consistent review cadence, or localisation that actually reflects the legal reality."</div>
+          </div>
+          <div class="star-block">
+            <div class="star-letter">Why now</div>
+            <div class="star-text">"This role is the natural next step. It lets me take the operational knowledge I've built and apply it to the system itself — building frameworks that are compliant, scalable, and actually used. I'm at a point in my career where I want to have upstream impact, not just downstream delivery."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GOVERNANCE -->
+  <div class="card-label" style="color:var(--text-muted);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;margin:18px 0 10px;">Policy Governance</div>
+
+  <div class="accordion-item">
+    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+      <div class="accordion-icon">+</div>
+      <div class="accordion-question">Describe how you've approached policy development or review. What process did you follow?</div>
+    </button>
+    <div class="accordion-content">
+      <div class="answer-block">
+        <div class="answer-label">STAR answer</div>
+        <div class="star-grid">
+          <div class="star-block">
+            <div class="star-letter">Situation</div>
+            <div class="star-text">Choose a real example — e.g. a leave policy that needed localising for multiple markets, a disciplinary framework review, or a new EOR policy you helped design. If you led part of a project, own that part clearly.</div>
+          </div>
+          <div class="star-block">
+            <div class="star-letter">Task</div>
+            <div class="star-text">"My role was to [identify the gap / coordinate the review / ensure legal alignment across markets / communicate changes to managers]."</div>
+          </div>
+          <div class="star-block">
+            <div class="star-letter">Action</div>
+            <div class="star-text">"I started by auditing the existing policy against current legal requirements in each market. I then worked with legal counsel to flag the gaps, drafted the updated language, and built a simple governance note that set out review cadence, ownership, and the approval path before it went to [Director / Legal / Country Head] for sign-off."</div>
+          </div>
+          <div class="star-block">
+            <div class="star-letter">Result</div>
+            <div class="star-text">"The updated policy was adopted across [markets]. We had zero compliance flags in [timeframe] and manager feedback indicated the new version was clearer to apply."</div>
+          </div>
+        </div>
+        <div class="answer-label" style="margin-top:14px;">Key phrase to land</div>
+        <div class="answer-text">
+          <p><strong>"I think good policy governance isn't just about the document — it's about who owns it, how it's reviewed, and whether people actually understand it well enough to apply it consistently."</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+      <div class="accordion-icon">+</div>
+      <div class="accordion-question">How do you ensure a policy remains fit for purpose across different markets?</div>
+    </button>
+    <div class="accordion-content">
+      <div class="answer-block">
+        <div class="answer-label">Best approach</div>
+        <div class="answer-text">
+          <p>This is your home turf. Structure your answer around <strong>3 layers</strong>:</p>
+        </div>
+        <div class="star-grid">
+          <div class="star-block">
+            <div class="star-letter">Layer 1 — Legal monitoring</div>
+            <div class="star-text">"I track legislative changes in my markets — Germany's working time reforms, France's Works Council consultation triggers, Sweden's Arbetsrätt principles — and flag when a policy is at risk of becoming non-compliant."</div>
+          </div>
+          <div class="star-block">
+            <div class="star-letter">Layer 2 — Local sense-checking</div>
+            <div class="star-text">"Even a legally compliant policy can fail practically. I maintain relationships with EOR providers and local legal counsel to test whether a policy lands correctly on the ground, not just on paper."</div>
+          </div>
+          <div class="star-block">
+            <div class="star-letter">Layer 3 — Feedback loops</div>
+            <div class="star-text">"ER case patterns are often the earliest signal that a policy has a gap — managers escalating because the policy doesn't cover X, or applying it inconsistently. I treat case trends as governance data."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT MANAGEMENT -->
+  <div class="card-label" style="color:var(--text-muted);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;margin:18px 0 10px;">Project Management</div>
+
+  <div class="accordion-item">
+    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+      <div class="accordion-icon">+</div>
+      <div class="accordion-question">Tell me about a project you managed end to end. How did you handle competing priorities?</div>
+    </button>
+    <div class="accordion-content">
+      <div class="answer-block">
+        <div class="answer-label">STAR answer</div>
+        <div class="star-grid">
+          <div class="star-block">
+            <div class="star-letter">Strong examples to use</div>
+            <div class="star-text">FTC manager training programme (Germany) · EOR onboarding or transition project · Multi-country policy implementation · New hiring process rollout · Works Council documentation project</div>
+          </div>
+          <div class="star-block">
+            <div class="star-letter">What to include</div>
+            <div class="star-text">Scope definition → stakeholder mapping → timeline/milestones → blocker you hit and how you handled it → outcome. Mention any tool you used (even a simple tracker, SharePoint, Teams planner) — it shows method, not chaos.</div>
+          </div>
+          <div class="star-block">
+            <div class="star-letter">Competing priorities angle</div>
+            <div class="star-text">"When X and Y were both urgent, I escalated to [stakeholder] to get an explicit priority decision rather than guessing — because getting that wrong would have cost more time than the conversation."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+      <div class="accordion-icon">+</div>
+      <div class="accordion-question">Describe a project that didn't go to plan. What happened and what did you learn?</div>
+    </button>
+    <div class="accordion-content">
+      <div class="answer-block">
+        <div class="answer-label">Best approach</div>
+        <div class="answer-text">
+          <p>Don't catastrophise and don't minimise. The ideal answer shows <strong>self-awareness, corrective action, and a changed behaviour going forward</strong>.</p>
+        </div>
+        <div class="star-grid">
+          <div class="star-block">
+            <div class="star-letter">Structure to follow</div>
+            <div class="star-text">What was the project · What went wrong and why (be honest, own your part) · What you did to course-correct · What you do differently now.</div>
+          </div>
+          <div class="star-block">
+            <div class="star-letter">Good examples</div>
+            <div class="star-text">A stakeholder who wasn't consulted early enough · A timeline that was too optimistic for a multi-country rollout · A communication gap that caused confusion on the ground · An assumption about local law that turned out to be wrong.</div>
+          </div>
+          <div class="star-block">
+            <div class="star-letter">Landing line</div>
+            <div class="star-text">"What I took from that is [specific habit change] — now I build [X] into every project from the start."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SITUATIONAL -->
+  <div class="card-label" style="color:var(--text-muted);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;margin:18px 0 10px;">Situational</div>
+
+  <div class="accordion-item">
+    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+      <div class="accordion-icon">+</div>
+      <div class="accordion-question">How would you handle a senior stakeholder who resists a new policy or governance process?</div>
+    </button>
+    <div class="accordion-content">
+      <div class="answer-block">
+        <div class="answer-label">Best approach</div>
+        <div class="answer-text">
+          <p>Show you can influence without authority. They want someone who <strong>doesn't just issue mandates</strong> but understands the commercial reality the stakeholder is living in.</p>
+        </div>
+        <div class="star-grid">
+          <div class="star-block">
+            <div class="star-letter">Step 1 — Understand</div>
+            <div class="star-text">"My first move is always to understand what's driving the resistance. Is it the policy itself, the timing, the impact on their team, or something else? I'd have a one-to-one conversation before escalating or pushing harder."</div>
+          </div>
+          <div class="star-block">
+            <div class="star-letter">Step 2 — Translate</div>
+            <div class="star-text">"I'd reframe the policy in terms of what matters to them — risk exposure, operational disruption, audit risk, or reputational impact. Most resistance dissolves when you make the 'why' personal to their world."</div>
+          </div>
+          <div class="star-block">
+            <div class="star-letter">Step 3 — Find a middle ground</div>
+            <div class="star-text">"Where possible, I'd explore whether there's flexibility on timing or implementation approach — while being clear on what's non-negotiable from a compliance standpoint. I'd also bring a Legal voice in if needed — sometimes it helps to not be the only person in the room saying 'we have to'."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+      <div class="accordion-icon">+</div>
+      <div class="accordion-question">How would you prioritise a sudden legislative change that requires immediate policy update, while managing your existing project workload?</div>
+    </button>
+    <div class="accordion-content">
+      <div class="answer-block">
+        <div class="answer-label">Best approach</div>
+        <div class="answer-text">
+          <p>This tests <strong>triage thinking and communication under pressure</strong>. Show a method, not panic.</p>
+        </div>
+        <div class="star-grid">
+          <div class="star-block">
+            <div class="star-letter">Immediate action</div>
+            <div class="star-text">"First, I'd assess the risk: what's the compliance deadline, which markets are affected, and what's the exposure if we miss it? That determines whether it's a drop-everything or a structured 2-week sprint."</div>
+          </div>
+          <div class="star-block">
+            <div class="star-letter">Triage existing work</div>
+            <div class="star-text">"I'd quickly review my current project commitments and flag to relevant stakeholders that I need to re-prioritise — with a clear rationale and a revised timeline. I wouldn't just silently disappear from existing work."</div>
+          </div>
+          <div class="star-block">
+            <div class="star-letter">Systematic response</div>
+            <div class="star-text">"For the policy update itself, I'd work from a short brief: what changed, what does the policy say now, what does it need to say, who needs to approve, and what's the communication plan. Fast doesn't have to mean unstructured."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOTIVATION -->
+  <div class="card-label" style="color:var(--text-muted);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;margin:18px 0 10px;">Motivation</div>
+
+  <div class="accordion-item">
+    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+      <div class="accordion-icon">+</div>
+      <div class="accordion-question">Why are you making this move internally? What does this role offer that your current one doesn't?</div>
+    </button>
+    <div class="accordion-content">
+      <div class="answer-block">
+        <div class="answer-label">Best approach</div>
+        <div class="answer-text">
+          <p>Answer with ambition and honesty — never make it sound like you're unhappy where you are. Frame it as <strong>growth, not escape</strong>.</p>
+        </div>
+        <div class="star-grid">
+          <div class="star-block">
+            <div class="star-letter">Strong framing</div>
+            <div class="star-text">"My current role has given me real depth in how our policies operate in practice — and that's exactly why I want to move into governance. I've been the person who implements, who spots the gaps, who explains the policy to a line manager at 5pm when it's not clear enough. Now I want to be the person who designs and governs the system that prevents those problems upstream."</div>
+          </div>
+          <div class="star-block">
+            <div class="star-letter">What this role specifically offers</div>
+            <div class="star-text">"This role gives me the opportunity to work at a structural level — building frameworks that scale, that are legally robust, and that actually make life easier for the people who use them. That's where I believe I can have the most impact at this stage."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+      <div class="accordion-icon">+</div>
+      <div class="accordion-question">What do you think are the biggest risks in this role, and how would you manage them?</div>
+    </button>
+    <div class="accordion-content">
+      <div class="answer-block">
+        <div class="answer-label">Best approach</div>
+        <div class="answer-text">
+          <p>This is a <strong>self-awareness question</strong> disguised as a risk question. Show you've thought about it and have a plan — not that you're naively confident.</p>
+        </div>
+        <div class="star-grid">
+          <div class="star-block">
+            <div class="star-letter">Risk 1 — Pace of legislative change</div>
+            <div class="star-text">"Employment law across EMEA moves fast. The risk is that a policy becomes non-compliant between formal review cycles. I'd manage this through a proactive monitoring system — legal bulletins, EOR provider updates, and a defined trigger process for out-of-cycle reviews."</div>
+          </div>
+          <div class="star-block">
+            <div class="star-letter">Risk 2 — Stakeholder engagement</div>
+            <div class="star-text">"Governance only works if people follow it. The risk is that policies are created but not embedded. I'd invest early in making sure the right people understand the framework and feel ownership of it — not just compliance with it."</div>
+          </div>
+          <div class="star-block">
+            <div class="star-letter">Risk 3 — Scope creep</div>
+            <div class="star-text">"Project governance roles can become a catch-all. I'd be disciplined about what this team owns, what it influences, and what sits elsewhere — and make sure that's agreed and documented up front."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ YOUR EDGE ═══════════════════ -->
+<section class="section" id="your-edge">
+  <div class="section-title">Your Edge</div>
+  <div class="section-subtitle">Internal advantages to own and amplify</div>
+
+  <div class="highlight-box">
+    <div class="label">The internal candidate advantage</div>
+    <p>As an internal applicant, you need to do two things external candidates cannot: demonstrate <strong>specific institutional knowledge</strong>, and show <strong>clear upward trajectory</strong>. Don't be modest about what you've seen and built here.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Advantage 1 — You know the policy estate from the inside</div>
+    <div class="card-body">
+      <p>You've applied CT's policies day-to-day across 6+ markets. You know where the language is ambiguous, which managers find certain policies confusing, and where there are gaps between what the policy says and what actually happens. That institutional knowledge is priceless in a governance role — and impossible to fake.</p>
+      <p><strong>How to use it:</strong> Reference specific policies or processes (without breaching confidence) where your advisory experience revealed a governance gap. "One thing I noticed in my current role was…"</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Advantage 2 — EMEA multi-jurisdiction expertise is rare</div>
+    <div class="card-body">
+      <p>Most governance candidates have either deep knowledge of one country or shallow knowledge of many. You have real operational depth across France, DACH, Netherlands, Nordics (via EOR), and Turkey — including the nuance of <em>what makes each market different</em>.</p>
+      <p><strong>How to use it:</strong> Offer a concrete example of a jurisdiction-specific policy challenge — Germany's Works Council requirements, France's Règlement Intérieur process, Nordic CBA alignment through EOR. These are differentiating details, not jargon.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Advantage 3 — EOR expertise as governance complexity</div>
+    <div class="card-body">
+      <p>EOR relationships introduce a governance layer most HR advisors never touch — you're operating policy across an entity structure where CT isn't the legal employer. Managing that requires understanding of where your policies apply, where the EOR's policies override, and how to document and audit that boundary.</p>
+      <p><strong>How to use it:</strong> Frame EOR management as a form of advanced policy governance — you've had to think carefully about policy scope, ownership, and compliance even when the formal employment relationship sits elsewhere.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Advantage 4 — You understand the brand context</div>
+    <div class="card-body">
+      <p>Policy governance in a luxury consumer brand isn't the same as in a FMCG or financial services firm. The policies need to reflect the brand voice, the pace, the people strategy, and the commercial reality of a fast-growing beauty company. You don't need to learn any of that.</p>
+      <p><strong>How to use it:</strong> If they ask about your vision for the role, reference what makes CT's context specific — global brand with local nuance, fast growth meaning policies need to be both rigorous and agile, a People function that needs to support commercial ambition.</p>
+    </div>
+  </div>
+
+  <div class="warning-box">
+    <div class="label">Don't undercut yourself with these phrases</div>
+    <p>"I've been mostly advisory, so I haven't really done formal project management..." · "In my current role I don't own the governance..." · "I'd obviously need to learn a lot about the project management side." These are unnecessary discounts. Lead with what you have done, not what you haven't.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════ ASK THEM ═══════════════════ -->
+<section class="section" id="ask-them">
+  <div class="section-title">Questions to Ask</div>
+  <div class="section-subtitle">Strategic questions that show how you think</div>
+
+  <div class="highlight-box">
+    <div class="label">Principle</div>
+    <p>Your questions reveal your priorities and your level of thinking. Aim for questions that demonstrate <strong>strategic curiosity</strong>, not just practical box-ticking. Have 4–5 ready, but only ask 2–3 to avoid it feeling like an interrogation.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-label">On the role and priorities</div>
+    <ul class="styled-list">
+      <li><em>"What does success look like in the first 90 days — is there a specific project or deliverable you'd want to see landed?"</em></li>
+      <li><em>"What's the biggest governance gap you're trying to address right now? Is it the policy framework itself, stakeholder compliance, or something else?"</em></li>
+      <li><em>"How mature is the current policy governance infrastructure — are we building from scratch, evolving what exists, or primarily optimising?"</em></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-label">On stakeholders and structure</div>
+    <ul class="styled-list">
+      <li><em>"Who are the primary internal stakeholders this role works with day to day — is it mainly Legal, the broader People team, or also business leaders directly?"</em></li>
+      <li><em>"How does the role interact with regional People Advisors? I ask because that relationship will be important for policy embedding and feedback."</em></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-label">On growth</div>
+    <ul class="styled-list">
+      <li><em>"Where do you see this function evolving over the next 12–18 months as the business continues to grow?"</em></li>
+      <li><em>"What would you want the person in this role to be known for, inside the People function and across the business?"</em></li>
+    </ul>
+  </div>
+
+  <div class="warning-box">
+    <div class="label">Avoid asking</div>
+    <p>Questions about salary, benefits, or promotion timeline in a first round. Questions you could have answered by reading the job spec. Anything that signals you haven't thought about what the role actually involves.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════ CHECKLIST ═══════════════════ -->
+<section class="section" id="checklist">
+  <div class="section-title">Pre-Interview Checklist</div>
+  <div class="section-subtitle">Tap each item when done</div>
+
+  <div class="card">
+    <div class="card-label">Preparation</div>
+    <div id="checklist-prep">
+      <div class="checklist-item">
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <div class="checklist-label">Prepared my "Tell me about yourself" answer (3-part structure)
+          <small>Opening · What I noticed · Why now</small>
+        </div>
+      </div>
+      <div class="checklist-item">
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <div class="checklist-label">Identified 3 strong project/governance STAR examples
+          <small>FTC training · EOR implementation · Policy review</small>
+        </div>
+      </div>
+      <div class="checklist-item">
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <div class="checklist-label">Prepared my "project that didn't go to plan" answer
+          <small>Honest, specific, with learning</small>
+        </div>
+      </div>
+      <div class="checklist-item">
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <div class="checklist-label">Reviewed the job description line by line
+          <small>Map each requirement to a real example</small>
+        </div>
+      </div>
+      <div class="checklist-item">
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <div class="checklist-label">Refreshed knowledge of CT's recent business priorities
+          <small>Global expansion, retail growth, any People strategy announcements</small>
+        </div>
+      </div>
+      <div class="checklist-item">
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <div class="checklist-label">Prepared 3–4 questions to ask the interviewer
+          <small>From the "Ask Them" tab</small>
+        </div>
+      </div>
+      <div class="checklist-item">
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <div class="checklist-label">Practised answers out loud (not just in my head)
+          <small>Record voice memo or say to mirror</small>
+        </div>
+      </div>
+      <div class="checklist-item">
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <div class="checklist-label">Framed motivation positively — toward this role, not away from current one</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Day of</div>
+    <div id="checklist-day">
+      <div class="checklist-item">
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <div class="checklist-label">Re-read the job spec once more that morning</div>
+      </div>
+      <div class="checklist-item">
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <div class="checklist-label">Reviewed my 3 STAR examples so they're fresh</div>
+      </div>
+      <div class="checklist-item">
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <div class="checklist-label">Dressed to reflect the CT brand — polished, intentional</div>
+      </div>
+      <div class="checklist-item">
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <div class="checklist-label">5 minutes early if in-person / tech tested if virtual</div>
+      </div>
+      <div class="checklist-item">
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <div class="checklist-label">Notebook ready for questions / notes</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Mindset reminders</div>
+    <div class="answer-text" style="font-size:14px;color:var(--text);line-height:1.75;">
+      <p>You are <strong>not just a candidate</strong> — you are an internal expert who already understands the terrain. Go in as someone sharing their vision for the role, not auditioning for it.</p>
+      <p>When you're asked something you don't have a perfect answer for: <strong>pause, think out loud, and answer honestly</strong>. "That's something I'd approach by…" is always better than a filler answer delivered confidently.</p>
+      <p>They already want you to succeed — internal candidates are lower risk. <strong>Your job is not to avoid mistakes; it's to show them why you're the best choice.</strong></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function toggleAccordion(btn) {
+    const content = btn.nextElementSibling;
+    const isOpen = content.classList.contains('open');
+    // close all
+    document.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('open'));
+    document.querySelectorAll('.accordion-trigger').forEach(b => b.classList.remove('open'));
+    if (!isOpen) {
+      content.classList.add('open');
+      btn.classList.add('open');
+    }
+  }
+
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+    if (el.classList.contains('checked')) {
+      el.textContent = '✓';
+    } else {
+      el.textContent = '';
+    }
+  }
+</script>
+</body>
+</html>
